@@ -1,0 +1,459 @@
+/* ==========================================================================
+   AUSM GAMIFIED MODULES — COLOUR TOKENS
+   --------------------------------------------------------------------------
+   Load this file AFTER question-one.css and deck-theme.css.
+   Part 1 styles the new intro + Question 1 (#q1-app).
+   Part 2 styles the original mission screens (Challenges 2–5, learning
+   visualisations and the completion screen).
+
+   BRAND CORE (identical in every module)
+     --color-brand-navy        Secondary buttons, headings, primary brand colour
+     --color-brand-navy-deep   Text on orange (navy on orange fails AA at 4.23:1)
+     --color-brand-navy-hover  Hover/focus state for navy (secondary) buttons
+     --color-brand-blue        Small labels, links, captions (the existing link blue)
+     --color-brand-orange      Primary buttons, header rule, "selected" state
+     --color-brand-orange-hover Hover state for primary buttons
+     --color-text              Default body and answer text
+     --color-surface           Card backgrounds
+     --color-bg-wash           Pale blue page background
+     --color-bg-wash-glow      Light radial glow at the top of the page
+     --color-bg-page           Body colour behind the module
+
+   ANSWER OPTIONS (same order in every module: A teal, B violet, C amber, D coral)
+     --color-opt-x             Accent: card border, hover shadow
+     --color-opt-x-tint        Card background (12% of the accent on white)
+     --color-opt-x-badge       A/B/C/D letter badge fill (darkened where needed for AA)
+     --color-opt-x-on-badge    Letter colour on the badge
+
+   FEEDBACK (only for right/wrong results, never for option colours)
+     --color-correct / --color-incorrect, plus -tint and -ink versions
+
+   PER-MODULE ACCENT (the ONLY value a new module needs to override)
+     --color-module-accent     Progress bars, review tabs, label pills, callouts
+     --color-module-accent-tint / -ink / -light are derived from it automatically
+     (tint = pale backgrounds, ink = text-safe shade, light = labels on navy).
+     Override it on :root (not on a child element) so the derived shades follow:
+       :root { --color-module-accent: #2F6FDE; }
+   ========================================================================== */
+:root {
+  /* Brand core */
+  --color-brand-navy: #16395B;
+  --color-brand-navy-deep: #0B2238;
+  --color-brand-navy-hover: #24557F;
+  --color-brand-blue: #155E91;
+  --color-brand-orange: #EF7A2B;
+  --color-brand-orange-hover: #F49452;
+  --color-text: #16395B;
+  --color-surface: #FFFFFF;
+  --color-bg-wash: #EDF6FB;
+  --color-bg-wash-glow: #DCEFFA;
+  --color-bg-page: #D7EAFA;
+
+  /* Answer option accents */
+  --color-opt-a: #16A3A8; /* teal */
+  --color-opt-b: #6C5CE7; /* violet */
+  --color-opt-c: #F2B01E; /* amber */
+  --color-opt-d: #E85D8A; /* coral-pink */
+  --color-opt-a-tint: #E3F4F5;
+  --color-opt-b-tint: #EDEBFC;
+  --color-opt-c-tint: #FDF6E4;
+  --color-opt-d-tint: #FCECF1;
+  /* Badge fills: A and D are darkened because white text on the
+     specified shade fails WCAG AA (3.07:1 and 3.30:1). */
+  --color-opt-a-badge: #0E7F84; /* white text 4.79:1 */
+  --color-opt-b-badge: #6C5CE7; /* white text 4.86:1 */
+  --color-opt-c-badge: #F2B01E; /* navy text 6.22:1 */
+  --color-opt-d-badge: #C93D6C; /* white text 4.81:1 */
+  --color-opt-a-on-badge: #FFFFFF;
+  --color-opt-b-on-badge: #FFFFFF;
+  --color-opt-c-on-badge: var(--color-brand-navy);
+  --color-opt-d-on-badge: #FFFFFF;
+
+  /* Feedback only */
+  --color-correct: #1F9D62;
+  --color-incorrect: #D64545;
+  --color-correct-tint: #E4F3EC;
+  --color-incorrect-tint: #FAE9E9;
+  --color-correct-ink: #176F46;
+  --color-incorrect-ink: #A93232;
+
+  /* Per-module accent: Lifebuoy module = ocean teal */
+  --color-module-accent: #16A3A8;
+  --color-module-accent-tint: color-mix(in srgb, var(--color-module-accent) 12%, #fff);
+  /* Text-safe shade of the accent (about 5.2:1 on its own tint). */
+  --color-module-accent-ink: color-mix(in srgb, var(--color-module-accent) 60%, #0B1F33);
+  /* Light shade for labels on navy headers (≥5.9:1 on navy for every accent tested). */
+  --color-module-accent-light: color-mix(in srgb, var(--color-module-accent) 45%, #fff);
+
+  /* Selected-state border: brand orange is 2.8:1 on white, so the ring
+     pairs the brand-orange outline with a deeper orange border (≥3:1). */
+  --color-brand-orange-strong: color-mix(in srgb, var(--color-brand-orange) 80%, #000);
+  --color-brand-orange-tint: color-mix(in srgb, var(--color-brand-orange) 12%, #fff);
+}
+
+/* Map the existing module variables onto the tokens. */
+#q1-app {
+  --ink: var(--color-text);
+  --teal: var(--color-brand-blue);
+  --orange: var(--color-brand-orange);
+  --button-navy: var(--color-brand-navy);
+  --success: var(--color-correct);
+}
+
+/* --------------------------------------------------------------------------
+   BUTTONS: secondary = navy, primary = brand orange
+   -------------------------------------------------------------------------- */
+#q1-app.q1-button-theme button:enabled:hover,
+#q1-app.q1-button-theme button:enabled:focus-visible,
+#q1-app.q1-button-theme button:enabled:active {
+  background: var(--color-brand-navy-hover);
+  border-color: var(--color-brand-navy-hover);
+  color: #fff;
+}
+#q1-app.q1-button-theme button.q1-primary:enabled {
+  background: var(--color-brand-orange);
+  border-color: var(--color-brand-orange);
+  color: var(--color-brand-navy-deep);
+}
+#q1-app.q1-button-theme button.q1-primary:enabled:hover,
+#q1-app.q1-button-theme button.q1-primary:enabled:focus-visible,
+#q1-app.q1-button-theme button.q1-primary:enabled:active {
+  background: var(--color-brand-orange-hover);
+  border-color: var(--color-brand-orange-hover);
+  color: var(--color-brand-navy-deep);
+}
+/* Disabled buttons keep the existing muted grey from deck-theme.css. */
+
+/* --------------------------------------------------------------------------
+   ANSWER OPTION CARDS
+   -------------------------------------------------------------------------- */
+#q1-app .q1-choice[data-answer="A"] { --opt: var(--color-opt-a); --opt-tint: var(--color-opt-a-tint); --opt-badge: var(--color-opt-a-badge); --opt-on-badge: var(--color-opt-a-on-badge); }
+#q1-app .q1-choice[data-answer="B"] { --opt: var(--color-opt-b); --opt-tint: var(--color-opt-b-tint); --opt-badge: var(--color-opt-b-badge); --opt-on-badge: var(--color-opt-b-on-badge); }
+#q1-app .q1-choice[data-answer="C"] { --opt: var(--color-opt-c); --opt-tint: var(--color-opt-c-tint); --opt-badge: var(--color-opt-c-badge); --opt-on-badge: var(--color-opt-c-on-badge); }
+#q1-app .q1-choice[data-answer="D"] { --opt: var(--color-opt-d); --opt-tint: var(--color-opt-d-tint); --opt-badge: var(--color-opt-d-badge); --opt-on-badge: var(--color-opt-d-on-badge); }
+
+#q1-app.q1-button-theme button.q1-choice {
+  position: relative;
+  background: var(--opt-tint);
+  color: var(--color-text);
+  border: 1.5px solid color-mix(in srgb, var(--opt) 45%, #fff);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--opt) 10%, transparent);
+  outline: 0;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease,
+              background-color .15s ease, opacity .2s ease;
+}
+#q1-app.q1-button-theme button.q1-choice .q1-answer { color: var(--color-text); }
+#q1-app.q1-button-theme button.q1-choice .q1-letter {
+  background: var(--opt-badge);
+  color: var(--opt-on-badge);
+  border: 0;
+  font-weight: 800;
+}
+
+/* Hover / keyboard focus: stronger border and a soft tinted shadow. */
+#q1-app.q1-button-theme button.q1-choice:enabled:hover,
+#q1-app.q1-button-theme button.q1-choice:enabled:focus-visible {
+  background: var(--opt-tint);
+  color: var(--color-text);
+  border-color: var(--opt);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--opt) 28%, transparent);
+}
+#q1-app.q1-button-theme button.q1-choice:enabled:focus-visible {
+  outline: 3px solid var(--color-brand-navy);
+  outline-offset: 3px;
+}
+#q1-app.q1-button-theme button.q1-choice:enabled:active {
+  background: var(--opt-tint);
+  color: var(--color-text);
+  border-color: var(--opt);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #q1-app.q1-button-theme button.q1-choice:enabled:hover,
+  #q1-app.q1-button-theme button.q1-choice:enabled:focus-visible { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #q1-app.q1-button-theme button.q1-choice { transform: none !important; }
+}
+
+/* Selected (before checking): brand-orange ring, orange-tinted card. */
+#q1-app.q1-button-theme button.q1-choice[aria-checked="true"],
+#q1-app.q1-button-theme button.q1-choice[aria-checked="true"]:enabled:hover,
+#q1-app.q1-button-theme button.q1-choice[aria-checked="true"]:enabled:focus-visible {
+  background: var(--color-brand-orange-tint);
+  border-color: var(--color-brand-orange-strong);
+  outline: 2px solid var(--color-brand-orange);
+  outline-offset: 2px;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-brand-orange) 22%, transparent);
+}
+
+/* After "Check Answer": the buttons are disabled by the quiz script. */
+#q1-app.q1-button-theme button.q1-choice:disabled {
+  background: var(--opt-tint);
+  color: var(--color-text);
+  border-color: color-mix(in srgb, var(--opt) 45%, #fff);
+  box-shadow: none;
+  outline: 0;
+  transform: none;
+  opacity: 1;
+}
+/* Options the learner did not pick fade back. */
+#q1-app.q1-button-theme button.q1-choice[aria-checked="false"]:disabled { opacity: .6; }
+
+/* Learner's pick was correct: green border/tint + check icon. */
+#q1-app.q1-button-theme button.q1-choice[aria-checked="true"]:disabled:not(.q1-wrong) {
+  background: var(--color-correct-tint);
+  border: 2px solid var(--color-correct);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-correct) 20%, transparent);
+}
+/* Learner's pick was wrong: red border/tint + cross icon. */
+#q1-app.q1-button-theme button.q1-choice.q1-wrong:disabled {
+  background: var(--color-incorrect-tint);
+  border: 2px solid var(--color-incorrect);
+  outline: 0;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-incorrect) 18%, transparent);
+}
+/* Status icons (colour is never the only signal; the feedback text also states the result). */
+#q1-app button.q1-choice[aria-checked="true"]:disabled::after {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+#q1-app button.q1-choice[aria-checked="true"]:disabled:not(.q1-wrong)::after {
+  content: "✓";
+  background: var(--color-correct);
+}
+#q1-app button.q1-choice.q1-wrong:disabled::after {
+  content: "✕";
+  background: var(--color-incorrect);
+}
+
+/* Feedback message boxes */
+#q1-app .q1-feedback {
+  background: var(--color-correct-tint);
+  color: var(--color-correct-ink);
+  border-color: color-mix(in srgb, var(--color-correct) 35%, #fff);
+}
+#q1-app .q1-feedback.q1-error {
+  background: var(--color-incorrect-tint);
+  color: var(--color-incorrect-ink);
+  border-color: color-mix(in srgb, var(--color-incorrect) 35%, #fff);
+}
+
+/* --------------------------------------------------------------------------
+   MODULE ACCENT
+   -------------------------------------------------------------------------- */
+/* Card labels such as "Challenge 01 · Statutory Inquiry" become pills. */
+#q1-app .q1-panel:not(.q1-intro-panel) .q1-eyebrow {
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-module-accent-tint);
+  color: var(--color-module-accent-ink);
+}
+
+/* Top progress indicator */
+#q1-app .q1-progress span { background: color-mix(in srgb, var(--color-module-accent) 14%, #e6edf2); }
+#q1-app .q1-progress span.active { background: var(--color-module-accent); }
+
+/* Review-screen step tabs (Ship Length / Placement / Recap).
+   The numbered circles hold white digits, so they use the text-safe shade. */
+#q1-app .q1-lesson-tabs span.active { color: var(--color-module-accent-ink); }
+#q1-app .q1-lesson-tabs .active i {
+  background: var(--color-module-accent-ink);
+  border-color: var(--color-module-accent-ink);
+  color: #fff;
+}
+
+/* Review-screen progress bar segments */
+#q1-app .q1-pager span { background: color-mix(in srgb, var(--color-module-accent) 14%, #e6edf2); }
+#q1-app .q1-pager span.done { background: var(--color-module-accent); }
+
+/* Info callouts */
+#q1-app .q1-stat-note {
+  background: var(--color-module-accent-tint);
+  border-color: transparent;
+  border-left: 3px solid var(--color-module-accent);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   PART 2 — ORIGINAL MISSION SCREENS (Challenges 2–5, visualisations, finish)
+   Visual only: the same tokens applied to the original mission's classes.
+   ========================================================================== */
+
+/* Point the original mission's palette at the shared tokens. */
+:root {
+  --color-ocean-blue: var(--color-brand-blue);
+  --color-ocean-blue-hover: var(--color-brand-navy);
+  --color-deep-navy: var(--color-brand-navy);
+  --color-safety-orange: var(--color-brand-orange);
+  --color-safety-orange-hover: var(--color-brand-orange-hover);
+  --color-safety-orange-glow: color-mix(in srgb, var(--color-brand-orange) 30%, transparent);
+  --color-success-green: var(--color-correct-ink);
+  --color-success-green-bg: var(--color-correct-tint);
+  --color-safety-red: var(--color-incorrect);
+  --color-safety-red-bg: var(--color-incorrect-tint);
+}
+
+/* Card header plates: brand navy instead of teak wood, accent label. */
+.teak-wood-header {
+  background: linear-gradient(180deg, var(--color-brand-navy) 0%, color-mix(in srgb, var(--color-brand-navy) 80%, #000) 100%);
+  border-bottom: 3px solid var(--color-brand-orange);
+}
+.teak-wood-header::before { background-image: none; }
+.wood-title-group .sub { color: var(--color-module-accent-light); }
+.wood-compass-citation { color: #E6EEF5; }
+.compass-rose-icon { color: var(--color-brand-orange); }
+.wood-compass-citation span[style*="maritime-gold"] { color: var(--color-module-accent-light) !important; }
+
+/* Top challenge stepper: accent for progress, navy for completed steps. */
+.stepper-node.active {
+  background: var(--color-module-accent-ink);
+  border-color: var(--color-module-accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-module-accent) 25%, transparent);
+}
+.stepper-node.completed {
+  background: var(--color-brand-navy);
+  border-color: var(--color-brand-navy);
+  color: #fff;
+}
+.stepper-line.completed { background: var(--color-module-accent); }
+
+/* Question box: works like an info callout. */
+.question-row-wrap,
+.ecdis-inquiry-box {
+  background: var(--color-module-accent-tint) !important;
+  border: 1.5px solid color-mix(in srgb, var(--color-module-accent) 35%, #fff) !important;
+  border-left: 5px solid var(--color-module-accent) !important;
+}
+.q-badge,
+.ecdis-q-badge { background: var(--color-module-accent-ink) !important; }
+.inquiry-lead-label { color: var(--color-module-accent-ink); }
+.question-text-content { color: var(--color-text); }
+
+/* Answer option cards: same A–D colours as Question 1. */
+.answer-choice-btn[data-key="A"] { --opt: var(--color-opt-a); --opt-tint: var(--color-opt-a-tint); --opt-badge: var(--color-opt-a-badge); --opt-on-badge: var(--color-opt-a-on-badge); }
+.answer-choice-btn[data-key="B"] { --opt: var(--color-opt-b); --opt-tint: var(--color-opt-b-tint); --opt-badge: var(--color-opt-b-badge); --opt-on-badge: var(--color-opt-b-on-badge); }
+.answer-choice-btn[data-key="C"] { --opt: var(--color-opt-c); --opt-tint: var(--color-opt-c-tint); --opt-badge: var(--color-opt-c-badge); --opt-on-badge: var(--color-opt-c-on-badge); }
+.answer-choice-btn[data-key="D"] { --opt: var(--color-opt-d); --opt-tint: var(--color-opt-d-tint); --opt-badge: var(--color-opt-d-badge); --opt-on-badge: var(--color-opt-d-on-badge); }
+
+.answer-choice-btn[data-key] {
+  background: var(--opt-tint) !important;
+  border: 1.5px solid color-mix(in srgb, var(--opt) 45%, #fff) !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--opt) 10%, transparent) !important;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, opacity .2s ease;
+}
+.answer-choice-btn[data-key] .choice-key-badge {
+  background: var(--opt-badge) !important;
+  color: var(--opt-on-badge);
+  border: 0 !important;
+}
+.answer-choice-btn[data-key] .choice-label-text { color: var(--color-text); }
+.answer-choice-btn[data-key]:hover:not(:disabled),
+.answer-choice-btn[data-key]:focus-visible {
+  background: var(--opt-tint) !important;
+  border-color: var(--opt) !important;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--opt) 28%, transparent) !important;
+}
+.answer-choice-btn[data-key]:focus-visible { outline: 3px solid var(--color-brand-navy); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .answer-choice-btn[data-key]:hover:not(:disabled),
+  .answer-choice-btn[data-key]:focus-visible { transform: translateY(-2px); }
+}
+
+/* Selected: brand-orange ring + orange tint (badge keeps its option colour). */
+.answer-choice-btn[data-key].selected,
+.answer-choice-btn[data-key].selected:hover:not(:disabled) {
+  background: var(--color-brand-orange-tint) !important;
+  border-color: var(--color-brand-orange-strong) !important;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-brand-orange), 0 6px 16px color-mix(in srgb, var(--color-brand-orange) 22%, transparent) !important;
+}
+
+/* After submitting: correct = green + ✓, wrong = red + ✕, the rest fade. */
+.answer-choice-btn[data-key]:disabled { transform: none; cursor: default; }
+.answer-choice-btn[data-key]:disabled:not(.is-correct):not(.is-wrong) { opacity: .6; box-shadow: none !important; }
+.answer-choice-btn[data-key].is-correct {
+  background: var(--color-correct-tint) !important;
+  border: 2px solid var(--color-correct) !important;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-correct) 20%, transparent) !important;
+  opacity: 1;
+}
+.answer-choice-btn[data-key].is-wrong {
+  background: var(--color-incorrect-tint) !important;
+  border: 2px solid var(--color-incorrect) !important;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-incorrect) 18%, transparent) !important;
+  opacity: 1;
+}
+.answer-choice-btn[data-key].is-correct .choice-key-badge,
+.answer-choice-btn[data-key].is-wrong .choice-key-badge {
+  background: var(--opt-badge) !important;
+  color: var(--opt-on-badge);
+}
+.answer-choice-btn[data-key].is-correct::after,
+.answer-choice-btn[data-key].is-wrong::after {
+  flex: none;
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+.answer-choice-btn[data-key].is-correct::after { content: "✓"; background: var(--color-correct); }
+.answer-choice-btn[data-key].is-wrong::after { content: "✕"; background: var(--color-incorrect); }
+
+/* Buttons: primary = brand orange with deep-navy text, secondary = navy. */
+.btn-orange-primary { color: var(--color-brand-navy-deep); }
+.btn-orange-primary:hover:not(:disabled) { color: var(--color-brand-navy-deep); }
+.btn-secondary-outline {
+  background: var(--color-brand-navy);
+  color: #fff;
+  border: 1.5px solid var(--color-brand-navy);
+}
+.btn-secondary-outline:hover:not(:disabled) {
+  background: var(--color-brand-navy-hover);
+  border-color: var(--color-brand-navy-hover);
+  color: #fff;
+}
+.btn-orange-primary:disabled,
+.btn-secondary-outline:disabled {
+  background: #70869A;
+  border-color: #70869A;
+  color: #fff;
+  box-shadow: none;
+  opacity: .75;
+}
+
+/* Feedback banners */
+.feedback-result-banner.correct {
+  background: var(--color-correct-tint);
+  border-color: color-mix(in srgb, var(--color-correct) 35%, #fff);
+}
+.feedback-result-banner.wrong {
+  background: var(--color-incorrect-tint);
+  border-color: color-mix(in srgb, var(--color-incorrect) 35%, #fff);
+}
+.feedback-result-banner.correct .banner-title,
+.banner-pts { color: var(--color-correct-ink); }
+.feedback-result-banner.wrong .banner-title { color: var(--color-incorrect-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-choice-btn[data-key] { transform: none !important; transition: none !important; }
+}

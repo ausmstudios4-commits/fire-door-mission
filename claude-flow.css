@@ -1,0 +1,84 @@
+/* Lifebuoy Mission — client corrections (26 Oct 2026), Claude version */
+
+/* ---------- Result popup (replaces "Try Again" + the full-width review bar) ---------- */
+.lf-dlg {
+  --or: #f26a1c; --ink: #0b2a40; --bad: #c2410c; --good: #12936a;
+  position: fixed; inset: 0; margin: auto; height: fit-content;
+  width: min(440px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 20px; overflow: hidden;
+  background: #fff; color: var(--ink); box-shadow: 0 34px 80px -28px rgba(8, 31, 49, .65);
+  font-family: Inter, 'Segoe UI', system-ui, Arial, sans-serif;
+}
+.lf-dlg[open] { animation: lf-pop .32s cubic-bezier(.16, 1, .3, 1); }
+.lf-dlg::backdrop { background: rgba(8, 26, 40, .55); backdrop-filter: blur(2px); }
+@keyframes lf-pop { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+.lf-dlg *, .lf-dlg *::before, .lf-dlg *::after { box-sizing: border-box; }
+.lf-card { padding: 26px 26px 22px; text-align: center; border-top: 6px solid var(--or); }
+.lf-dlg.lf-ok .lf-card { border-top-color: var(--good); }
+.lf-icon { width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 900; color: #fff; background: var(--or); box-shadow: 0 10px 22px -10px rgba(242, 106, 28, .9); }
+.lf-dlg.lf-ok .lf-icon { background: var(--good); box-shadow: 0 10px 22px -10px rgba(18, 147, 106, .9); }
+.lf-kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--bad); }
+.lf-dlg.lf-ok .lf-kicker { color: var(--good); }
+.lf-card h3 { margin: 6px 0 8px; font-size: 21px; line-height: 1.25; font-weight: 800; color: var(--ink); }
+.lf-text { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: #36536a; }
+.lf-dlg .lf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; padding: 0 22px;
+  border: 0 !important; border-radius: 14px !important; background: linear-gradient(180deg, #ff9a52, #f0701f) !important; color: #fff !important;
+  font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; text-transform: none !important; letter-spacing: 0 !important;
+  box-shadow: 0 12px 24px -12px rgba(242, 106, 28, .9) !important;
+}
+.lf-dlg .lf-btn:hover { filter: brightness(1.05); }
+.lf-dlg .lf-btn:focus-visible, .lf-dlg .lf-later:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lf-dlg .lf-later { margin-top: 10px; border: 0 !important; background: none !important; box-shadow: none !important; color: #4f6a7c !important; font: inherit; font-size: 13.5px; font-weight: 700; text-decoration: underline; cursor: pointer; text-transform: none !important; letter-spacing: 0 !important; padding: 6px !important; }
+.lf-note { margin: 12px 0 0; font-size: 12.5px; color: #6f8797; }
+@media (prefers-reduced-motion: reduce) { .lf-dlg[open] { animation: none; } }
+
+/* The old full-width "Review the …" bar is no longer used; the main button leads to the review. */
+#q1-app #q1-review, #q1-app #q2-review, #q1-app #mission-review { display: none !important; }
+
+/* While reviewing after a wrong answer: no skipping the review */
+#q1-app.lf-reviewing #q1-skip-learning, #q1-app.lf-reviewing #q2-skip-learning, #q1-app.lf-reviewing #mission-skip-learning,
+#q1-app.lf-reviewing #q1-footer-back { display: none !important; }
+#q1-app .q2-step-tabs button[disabled], #q1-app .q1-length-picker button[disabled] { opacity: .45; cursor: not-allowed; }
+#q1-app .lf-review-banner { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #fff4ea; border: 1px solid #f6c39d; color: #8a3d0c; font-size: 13.5px; font-weight: 700; }
+
+/* ---------- Guide hints: a small tag + a soft pulse on the target ---------- */
+.lf-hint {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+  font-family: Inter, 'Segoe UI', system-ui, Arial, sans-serif;
+}
+.lf-hint.lf-on { opacity: 1; }
+.lf-hint span {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 7px; border-radius: 999px; background: #0b2a40; color: #fff;
+  font-size: 11px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; line-height: 1.3;
+  box-shadow: 0 6px 14px -8px rgba(11, 42, 64, .7); animation: lf-float 2.4s ease-in-out infinite; transition: padding .3s ease, gap .3s ease;
+}
+.lf-hint span::before { content: ''; width: 14px; height: 14px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f26a1c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5.5a1.5 1.5 0 0 1 3 0V11'/%3E%3Cpath d='M12 10.5V9a1.5 1.5 0 0 1 3 0v2'/%3E%3Cpath d='M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 16a1.6 1.6 0 0 1 2.4-2.1L9 15.5'/%3E%3C/svg%3E") center / contain no-repeat; animation: lf-tap 1.4s ease-in-out infinite; }
+.lf-hint i { position: absolute; width: 0; height: 0; border: 5px solid transparent; left: var(--lf-arrow, 50%); margin-left: -5px; }
+.lf-hint.lf-top i { top: 100%; border-top-color: #0b2a40; margin-top: -1px; animation: lf-float 2.4s ease-in-out infinite; }
+.lf-hint.lf-bottom i { bottom: 100%; border-bottom-color: #0b2a40; margin-bottom: -1px; animation: lf-float 2.4s ease-in-out infinite; }
+.lf-hint.lf-left i { left: 100%; top: 50%; margin: -5px 0 0 -1px; border-left-color: #0b2a40; }
+.lf-hint.lf-mini { opacity: 0 !important; }
+@keyframes lf-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes lf-tap { 0%, 100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-1px) rotate(-12deg); } 60% { transform: translateY(1px) rotate(4deg); } }
+.lf-glow { animation: lf-glow 1.8s ease-out infinite !important; }
+@keyframes lf-glow { 0% { box-shadow: 0 0 0 0 rgba(242, 106, 28, .45); } 70%, 100% { box-shadow: 0 0 0 9px rgba(242, 106, 28, 0); } }
+@media (prefers-reduced-motion: reduce) { .lf-hint span, .lf-hint span::before, .lf-hint i, .lf-glow { animation: none !important; } }
+
+/* ---------- Q1 ship-length buttons: the selected one is fully orange ---------- */
+#q1-app .q1-length-picker button[aria-pressed="true"] {
+  background: #f26a1c !important; border-color: #f26a1c !important; color: #fff !important;
+  box-shadow: 0 8px 18px -8px rgba(242, 106, 28, .85) !important; outline: none !important;
+}
+#q1-app .q1-length-picker button[aria-pressed="true"]:focus-visible { outline: 3px solid #0b2a40 !important; outline-offset: 2px; }
+
+/* ---------- Inspection: one point after another ---------- */
+#q1-app .mission-check.lf-locked { opacity: .5; cursor: not-allowed; }
+#q1-app .mission-check.lf-locked .mission-check-number { background: #e3ebf1 !important; color: #7b91a0 !important; }
+.cl-ip-dialog .cl-ip-instr { margin: 0; padding: 10px 22px; background: #fff4ea; border-top: 1px solid #f6d3b6; color: #8a3d0c; font-size: 13.5px; font-weight: 600; text-align: center; }
+.cl-ip-dialog .cl-ip-instr.done { background: #eef7f2; border-top-color: #bfe3d2; color: #0f7d59; }
+.cl-ip-dialog .cl-ip-next[disabled], .cl-ip-dialog .cl-ip-dots button[disabled] { opacity: .4 !important; cursor: not-allowed !important; }
+.cl-ip-dialog .cl-ip-mark { position: relative; }
+.cl-ip-dialog .cl-ip-mark[aria-pressed="false"]::after { content: ''; position: absolute; inset: -4px; border-radius: 15px; border: 2px solid #12936a; pointer-events: none; animation: lf-ring 1.5s ease-out infinite; }
+@keyframes lf-ring { from { opacity: .85; transform: scale(1); } to { opacity: 0; transform: scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .cl-ip-dialog .cl-ip-mark[aria-pressed="false"]::after { animation: none; opacity: .8; } }
+#q1-app .lf-lock-note { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: #8a3d0c; }

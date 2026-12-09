@@ -1,0 +1,339 @@
+/* Shared orange and blue treatment for the intro and Question 1.
+   Brand colours come from the tokens in module-theme.css. */
+body.q1-active { background:var(--color-bg-page); }
+#q1-app {
+  --ink:var(--color-text); --muted:#44637b; --line:#cadde9;
+  --teal:var(--color-brand-blue); --teal-hover:var(--color-brand-navy); --orange:var(--color-brand-orange);
+  background:var(--color-bg-wash);
+}
+#q1-app .q1-top { background:rgba(255,255,255,.94); border-bottom:3px solid var(--orange); height:68px; }
+#q1-app .q1-shell { max-width:1440px; padding:28px 4% 20px; }
+#q1-app .q1-heading { padding:14px 18px; background:rgba(247,252,255,.94); border-radius:12px; }
+#q1-app .q1-heading h1 { font-weight:750; }
+#q1-app .q1-layout { border-color:rgba(255,255,255,.9); box-shadow:0 16px 45px #082d4b24; background:rgba(255,255,255,.97); }
+#q1-app .q1-visual { background:linear-gradient(155deg,#eaf7ff 0%,#c8e6f9 100%); }
+#q1-app .q1-scene-meta { background:linear-gradient(110deg,#103f67,#17699d); padding:16px 20px; border-bottom:3px solid var(--orange); }
+#q1-app .q1-scene-meta h2 { color:#fff; }
+#q1-app .q1-scene-meta .q1-scene-label { color:#c5e9ff; }
+#q1-app .q1-scene-meta .q1-vessel-type { background:#ffffff18; color:#fff; border-color:#ffffff50; }
+#q1-app:not(.q1-intro-mode) .q1-heading { border-left:4px solid var(--orange); }
+#q1-app .q1-ship-wrap > svg { max-height:280px; }
+#q1-app .q1-primary,#q1-app .q1-hero-start-btn { background:var(--color-brand-orange); color:var(--color-brand-navy-deep); box-shadow:0 5px 16px #e96b2426; font-weight:750; }
+#q1-app .q1-primary:hover:not(:disabled),#q1-app .q1-hero-start-btn:hover { background:var(--color-brand-orange-hover); }
+#q1-app .q1-choice[aria-checked=true] { background:#eaf5fe; border-color:var(--teal); }
+#q1-app .q1-vessel-type,#q1-app .q1-stat-note,#q1-app .q1-officer-presenter-card { background:#edf6fc; border-color:#c9deed; color:var(--ink); }
+#q1-app .q1-scene-label,#q1-app .q1-bubble-callsign { color:var(--teal); }
+#q1-app .q1-avatar-circle { display:none; }
+#q1-app .q1-officer-bubble { border-color:#c9deed; }
+#q1-app .q1-officer-presenter-card { border-top:3px solid #348ec2; }
+#q1-app .q1-bubble-name { color:#125583; }
+#q1-app .q1-inspect { border-color:#eca673; background:#fff6ed; color:#123f62; }
+#q1-app .q1-inspect:hover { background:#ffead5; }
+#q1-app .q1-footer { background:rgba(247,252,255,.94); border-radius:8px; padding:8px 12px; margin-top:14px; }
+#q1-app.q1-intro-mode .q1-heading { background:none; border-left:0; padding:0; margin-bottom:22px; display:block; }
+#q1-app.q1-intro-mode .q1-heading h1 { font-size:clamp(28px,3.4vw,48px); letter-spacing:-1.6px; margin:8px 0; }
+#q1-app.q1-intro-mode .q1-heading p { font-size:15px; color:#153b56; }
+#q1-app.q1-intro-mode .q1-rule-tag { display:none; }
+#q1-app.q1-intro-mode .q1-footer { display:none; }
+#q1-app .q1-intro-layout { grid-template-columns:minmax(320px,530px) minmax(240px,1fr); gap:24px; min-height:480px; background:none; border:0; border-radius:0; box-shadow:none; overflow:visible; }
+#q1-app .q1-intro-panel { background:rgba(249,253,255,.94); border:1px solid white; border-radius:20px; padding:26px; box-shadow:0 12px 40px #0a355c18; }
+#q1-app .q1-intro-panel h2 { font-size:30px; line-height:1.15; margin:10px 0 14px; }
+#q1-app .q1-intro-caption { font-size:14px; line-height:1.6; color:#365872; margin:0; }
+#q1-app .q1-briefing-points { display:grid; gap:18px; margin:24px 0; }
+#q1-app .q1-briefing-points > div { display:flex; align-items:center; gap:14px; }
+#q1-app .q1-briefing-icon { width:48px; height:48px; border-radius:50%; background:#e4f1fa; color:#165a8a; flex:none; display:grid; place-items:center; font-size:18px; font-weight:800; }
+#q1-app .q1-briefing-points h3 { font-size:15px; margin:0 0 3px; }
+#q1-app .q1-briefing-points p { font-size:12px; line-height:1.5; color:#44637b; margin:0; }
+#q1-app .q1-officer-comms-bar { padding:0; background:transparent; border:0; gap:8px; margin:0 0 16px; flex-wrap:wrap; }
+#q1-app .q1-voice-state-text { font-size:11px; }
+#q1-app .q1-sarah-replay { border-color:#bed5e6; white-space:nowrap; }
+#q1-app .q1-intro-stage { background:none; overflow:visible; min-height:480px; justify-content:flex-start; align-items:flex-end; padding-left:5%; }
+#q1-app .q1-intro-officer { height:500px; max-width:100%; object-fit:contain; object-position:bottom; filter:drop-shadow(6px 10px 12px #153b5733); }
+#q1-app .q1-intro-nameplate { left:12%; right:auto; bottom:12px; background:rgba(255,255,255,.96); padding:12px 20px; color:var(--ink); }
+#q1-app .q1-intro-nameplate span { color:#44637b; }
+#q1-app .q1-vessel-ribbon { display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding:14px 18px; background:rgba(249,253,255,.94); border-left:4px solid var(--orange); border-radius:8px; margin-top:22px; font-size:12px; }
+#q1-app .q1-vessel-ribbon > span:last-child { margin-left:auto; font-size:10px; color:#44637b; }
+@media(max-width:1100px) {
+  #q1-app .q1-intro-layout { grid-template-columns:minmax(320px,1fr) minmax(220px,.8fr); }
+  #q1-app .q1-intro-officer { height:440px; }
+  #q1-app .q1-intro-stage { min-height:440px; padding-left:0; }
+}
+@media(max-width:760px) {
+  #q1-app { background-attachment:scroll; background-position:65% top; }
+  #q1-app .q1-top { height:auto; min-height:64px; padding:10px 16px; gap:8px; flex-wrap:wrap; }
+  #q1-app .q1-top-actions { gap:6px; }
+  #q1-app .q1-quiet { padding:7px 9px; font-size:11px; }
+  #q1-app .q1-shell { padding:22px 14px 14px; }
+  #q1-app .q1-heading { align-items:flex-start; }
+  #q1-app .q1-rule-tag { display:none; }
+  #q1-app .q1-intro-layout { display:flex; flex-direction:column; gap:12px; }
+  #q1-app .q1-intro-stage { order:-1; min-height:250px; justify-content:center; }
+  #q1-app .q1-intro-officer { height:280px; }
+  #q1-app .q1-intro-nameplate { left:auto; right:0; bottom:0; }
+  #q1-app .q1-intro-panel { padding:22px; }
+  #q1-app .q1-intro-panel h2 { font-size:27px; }
+  #q1-app .q1-question-layout { display:flex; flex-direction:column; }
+  #q1-app .q1-question-layout > .q1-panel { order:-1; padding:24px 20px; }
+  #q1-app .q1-vessel-ribbon { gap:6px 14px; }
+  #q1-app .q1-vessel-ribbon > span:last-child { display:none; }
+  #q1-app .q1-footer { align-items:flex-start; }
+  #q1-app .q1-footer span { text-align:right; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #q1-app *,#q1-app *::before,#q1-app *::after { animation:none!important; transition:none!important; }
+}
+
+/* Reusable content-first module layout: swap the scene image per module. */
+#q1-app {
+  --button-navy:var(--color-brand-navy);
+  background:radial-gradient(ellipse at 80% 0%,var(--color-bg-wash-glow),transparent 65%),var(--color-bg-wash);
+}
+#q1-app .q1-shell { max-width:1320px; padding:28px 4% 24px; }
+#q1-app .q1-heading { background:transparent; padding:0 0 0 18px; margin-bottom:24px; }
+#q1-app.q1-intro-mode .q1-heading h1 { font-size:clamp(28px,3vw,42px); }
+#q1-app .q1-intro-layout,#q1-app .q1-learning-layout {
+  display:grid; grid-template-columns:minmax(290px,1fr) minmax(0,1.65fr);
+  grid-template-areas:"sarah learning";
+  align-items:start; gap:24px; border:0; border-radius:0; background:none;
+  box-shadow:none; overflow:visible; min-height:0;
+}
+#q1-app .q1-intro-layout > .q1-intro-panel,
+#q1-app .q1-learning-layout > .q1-panel { grid-area:learning; order:0; }
+#q1-app .q1-intro-layout > .q1-intro-stage,
+#q1-app .q1-learning-layout > .q1-guide-card { grid-area:sarah; order:1; }
+#q1-app .q1-intro-panel,#q1-app .q1-learning-layout > .q1-panel {
+  padding:32px; background:#fff; border:1px solid #deebf3; border-radius:20px;
+  box-shadow:0 8px 24px #193e5910; min-width:0;
+}
+#q1-app .q1-learning-layout > .q1-panel { justify-content:flex-start; }
+#q1-app .q1-learning-layout > .q1-panel h2 { font-size:30px; line-height:1.2; }
+#q1-app .q1-learning-layout > .q1-panel > p { font-size:15px; line-height:1.65; }
+#q1-app .q1-intro-caption { font-size:15px; }
+#q1-app .q1-briefing-points { gap:22px; margin:28px 0; }
+#q1-app .q1-briefing-points p { font-size:14px; }
+#q1-app .q1-briefing-points h3 { font-size:16px; }
+#q1-app .q1-intro-stage {
+  min-height:530px; order:0;
+  border:1px solid #fff; border-radius:20px; overflow:hidden; padding:24px 16px 66px;
+  justify-content:center; box-shadow:0 8px 24px #193e5915;
+}
+#q1-app .q1-intro-officer { height:420px; }
+#q1-app .q1-intro-nameplate { left:18px; right:18px; bottom:18px; text-align:center; }
+#q1-app .q1-guide-card {
+  display:flex; flex-direction:column; align-items:stretch; gap:0; margin:0; padding:0;
+  border:1px solid #deebf3; border-radius:20px; overflow:hidden; background:#fff;
+  box-shadow:0 8px 24px #193e5915; min-width:0;
+}
+#q1-app .q1-guide-card .q1-officer-figure-wrap {
+  width:100%; height:365px; padding:18px 20px 0;
+}
+#q1-app .q1-guide-card .q1-officer-figure { height:100%; max-width:100%; }
+#q1-app .q1-guide-card .q1-officer-bubble {
+  padding:20px; border:0; border-radius:0; box-shadow:none; text-align:left;
+}
+#q1-app .q1-guide-card .q1-officer-bubble::before { display:none; }
+#q1-app .q1-guide-card .q1-bubble-header { flex-wrap:wrap; gap:10px; }
+#q1-app .q1-guide-card .q1-bubble-text { font-size:13px; line-height:1.65; margin-top:12px; }
+#q1-app .q1-guide-card .q1-bubble-callsign { margin-top:4px; }
+#q1-app .q1-learning-layout .q1-visual { border:1px solid #c8dfef; border-radius:12px; overflow:hidden; margin-top:20px; }
+#q1-app .q1-vessel-details { margin-top:24px; border-top:1px solid var(--line); padding-top:16px; }
+#q1-app .q1-vessel-details summary { cursor:pointer; font-size:13px; color:var(--teal); font-weight:650; padding:4px; }
+#q1-app .q1-vessel-details summary:focus-visible { outline:3px solid var(--orange); outline-offset:3px; }
+#q1-app .q1-options { gap:14px; margin:24px 0; }
+#q1-app .q1-choice { min-height:80px; }
+#q1-app .q1-choice .q1-letter { background:#e8f2f9; color:#174f77; border-color:#c8dce9; }
+#q1-app .q1-choice[aria-checked=true] .q1-letter { background:var(--color-brand-blue); color:#fff; }
+#q1-app .q1-lesson-controls { flex-wrap:wrap; }
+#q1-app .q1-length-picker { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#q1-app .q1-lesson-layout .q1-scene-meta { display:none; }
+#q1-app .q1-lesson-layout .q1-ship-wrap > svg { max-height:220px; }
+#q1-app .q1-lesson-layout .q1-inspect-row { flex-wrap:wrap; }
+#q1-app .q1-footer { background:none; padding:0; }
+
+/* Button colours and interaction states are defined together at the end. */
+#q1-app button:disabled { opacity:.45; transform:none; box-shadow:none; }
+#q1-app .q1-footer button { padding:8px 12px; border-radius:8px; }
+#q1-app .q1-hero-start-btn { box-shadow:0 5px 14px #103d631c; }
+@media(max-width:900px) {
+  #q1-app .q1-intro-layout,#q1-app .q1-learning-layout { grid-template-columns:minmax(240px,1fr) minmax(0,1.45fr); gap:16px; }
+  #q1-app .q1-intro-panel,#q1-app .q1-learning-layout > .q1-panel { padding:24px; }
+  #q1-app .q1-guide-card .q1-officer-figure-wrap { height:310px; }
+  #q1-app .q1-guide-card .q1-sarah-replay-btn { margin-left:0; }
+}
+@media(max-width:680px) {
+  #q1-app .q1-shell { padding:22px 14px; }
+  #q1-app .q1-intro-layout,#q1-app .q1-learning-layout { display:flex; flex-direction:column; }
+  #q1-app .q1-intro-stage { order:0; width:100%; min-height:340px; }
+  #q1-app .q1-intro-officer { height:280px; }
+  #q1-app .q1-guide-card,#q1-app .q1-learning-layout > .q1-panel { width:100%; }
+  #q1-app .q1-guide-card .q1-officer-figure-wrap { height:280px; }
+  #q1-app .q1-learning-layout > .q1-panel h2 { font-size:26px; }
+  #q1-app .q1-choice { min-height:64px; }
+  #q1-app .q1-inspect-row { flex-wrap:wrap; }
+}
+
+/* Sarah and the deck are one coherent scene, never a floating cutout. */
+#q1-app .q1-intro-layout > .q1-intro-stage {
+  display:flex; flex-direction:column; min-height:0; padding:0; background:#fff;
+  align-items:stretch; justify-content:flex-start;
+}
+#q1-app .q1-intro-stage .q1-intro-officer,
+#q1-app .q1-guide-card .q1-officer-figure {
+  display:block; width:100%; height:auto; max-width:100%; max-height:none;
+  object-fit:contain; margin:0; filter:none;
+}
+#q1-app .q1-intro-stage .q1-intro-nameplate {
+  position:static; margin:0; padding:16px; border:0; border-radius:0;
+  background:#fff; box-shadow:none;
+}
+#q1-app .q1-guide-card .q1-officer-figure-wrap {
+  display:block; height:auto; width:100%; padding:0; background:none;
+}
+
+/* Walkthrough: Training Officer Sarah as a full card on the left (same as the intro
+   and question screens); ship diagram and explanation together on the right. */
+#q1-app.q1-lesson-mode .q1-shell { max-width:1480px; padding-top:20px; }
+#q1-app.q1-lesson-mode .q1-heading { margin-bottom:16px; }
+#q1-app .q1-learning-layout.q1-lesson-layout {
+  display:grid; grid-template-columns:minmax(260px,.75fr) minmax(0,2fr);
+  grid-template-areas:"sarah learning"; gap:20px; align-items:start;
+}
+#q1-app .q1-lesson-layout > .q1-panel {
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(250px,1fr);
+  gap:18px 24px; padding:24px; align-items:start;
+}
+/* Diagram first column, written content second (DOM keeps content first). */
+#q1-app .q1-lesson-layout > .q1-panel > .q1-visual { grid-column:1; grid-row:1; }
+#q1-app .q1-lesson-layout > .q1-panel > .q1-lesson-copy { grid-column:2; grid-row:1; }
+#q1-app .q1-lesson-copy { min-width:0; }
+#q1-app .q1-lesson-copy h2 { margin:10px 0; font-size:26px; }
+#q1-app .q1-lesson-copy p { font-size:14px; line-height:1.6; }
+#q1-app .q1-lesson-copy .q1-count { font-size:48px; line-height:1.1; margin-top:8px; }
+#q1-app .q1-lesson-copy .q1-stat-note { margin:12px 0 0; padding:10px 12px; }
+#q1-app .q1-lesson-layout .q1-visual { margin:0; width:100%; }
+#q1-app .q1-lesson-layout .q1-ship-wrap { min-height:150px; }
+#q1-app .q1-lesson-layout .q1-ship-wrap > svg { max-height:200px; }
+#q1-app .q1-lesson-layout .q1-length-picker { padding:0 12px 10px; }
+#q1-app .q1-lesson-layout .q1-inspect-row { padding:0 12px 12px; gap:8px; }
+#q1-app .q1-lesson-navigation {
+  grid-column:1 / -1; display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:12px 20px; border-top:1px solid var(--line); padding-top:14px;
+}
+#q1-app .q1-lesson-navigation .q1-pager { grid-column:1 / -1; margin:0; }
+#q1-app .q1-lesson-navigation .q1-play { padding:10px 14px; border-radius:8px; align-self:center; }
+#q1-app .q1-lesson-navigation .q1-lesson-controls { border:0; padding:0; margin:0; justify-content:flex-end; }
+#q1-app .q1-lesson-navigation .q1-lesson-controls .q1-primary { margin-left:8px; }
+#q1-app.q1-lesson-mode .q1-footer { margin-top:12px; }
+@media(max-width:1100px) {
+  #q1-app .q1-lesson-layout > .q1-panel { grid-template-columns:minmax(0,1fr); }
+  #q1-app .q1-lesson-layout > .q1-panel > .q1-visual,
+  #q1-app .q1-lesson-layout > .q1-panel > .q1-lesson-copy { grid-column:1; grid-row:auto; }
+}
+@media(max-width:680px) {
+  #q1-app .q1-lesson-layout > .q1-panel { padding:18px; gap:16px; }
+  #q1-app .q1-lesson-navigation { grid-template-columns:minmax(0,1fr); gap:10px; }
+  #q1-app .q1-lesson-navigation .q1-play { justify-content:center; }
+  #q1-app .q1-lesson-navigation .q1-lesson-controls { justify-content:space-between; }
+  #q1-app .q1-lesson-navigation .q1-lesson-controls .q1-primary { margin-left:0; }
+}
+
+/* One interaction treatment for actions, answers, and length selectors. */
+#q1-app.q1-button-theme button:is(:enabled,:disabled) {
+  background:var(--button-navy); color:#fff; border-color:var(--button-navy);
+  border-style:solid; border-width:1px;
+  box-shadow:0 3px 7px #103d6318;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .12s ease,box-shadow .12s ease;
+}
+#q1-app.q1-button-theme button:enabled:hover,
+#q1-app.q1-button-theme button:enabled:focus-visible {
+  background:var(--orange); color:var(--ink); border-color:var(--orange);
+  transform:translateY(-1px); box-shadow:0 5px 12px #103d6326;
+}
+#q1-app.q1-button-theme button:enabled:active {
+  background:var(--orange); color:var(--ink); border-color:var(--orange);
+  transform:translateY(2px) scale(.975); box-shadow:inset 0 2px 5px #103d6330;
+  transition-duration:.06s;
+}
+#q1-app.q1-button-theme .q1-choice .q1-answer { color:inherit; }
+#q1-app.q1-button-theme .q1-choice .q1-letter {
+  color:inherit; background:#ffffff18; border-color:#ffffff70;
+}
+#q1-app.q1-button-theme button[aria-checked=true],
+#q1-app.q1-button-theme button[data-tier][aria-pressed=true] {
+  outline:3px solid var(--orange); outline-offset:2px;
+}
+#q1-app.q1-button-theme button:disabled {
+  background:#70869a; border-color:#70869a; color:#fff; opacity:.75;
+  transform:none; box-shadow:none;
+}
+#q1-app.q1-button-theme button.q1-choice:disabled { opacity:1; }
+#q1-app.q1-button-theme button.q1-choice.q1-wrong { outline-color:#b94632; }
+#q1-app.q1-button-theme button.q1-click-feedback { animation:q1-button-press .24s ease-out; }
+@keyframes q1-button-press {
+  0% { transform:translateY(2px) scale(.975); box-shadow:inset 0 2px 5px #103d6330; }
+  100% { transform:translateY(0) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #q1-app.q1-button-theme button { animation:none!important; transition:none!important; transform:none!important; }
+}
+
+/* Grounded Sarah stage. A fixed 4:5 scene keeps the deck and sole anchors
+   together at every card width. Each pose keeps its own shoe contact shadows. */
+#q1-app .q1-sarah-stage {
+  position:relative; display:block; width:100%; aspect-ratio:4 / 5;
+  overflow:hidden; background:#cfe6f5; isolation:isolate;
+  --sarah-floor:1%; --sarah-stance:31%;
+}
+#q1-app .q1-intro-stage .q1-sarah-stage.q1-intro-officer,
+#q1-app .q1-guide-card .q1-sarah-stage.q1-officer-figure { height:auto; max-height:none; }
+#q1-app .q1-sarah-bg {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  object-position:right bottom; max-width:none; filter:none;
+}
+#q1-app .q1-sarah-shadow {
+  position:absolute; left:var(--sarah-stance); bottom:.2%; width:40%; height:3%;
+  transform:translateX(-50%); border-radius:50%; pointer-events:none;
+  background:radial-gradient(ellipse,#14252d38 0%,#14252d16 40%,transparent 72%); z-index:1;
+}
+#q1-app .q1-sarah-rig {
+  position:absolute; left:0; bottom:var(--sarah-floor); height:88%; width:100%;
+  z-index:2; animation:none; pointer-events:none;
+}
+#q1-app .q1-sarah-pose {
+  position:absolute; bottom:0; left:var(--sarah-stance); height:100%;
+  /* Rig height is 88% of a 5:4 stage: 1.10 times the stage width. */
+  width:calc(var(--pose-width) * 110%); max-width:none; max-height:none;
+  transform:translateX(calc(-1 * var(--stance-center)));
+  opacity:0; transition:opacity .32s ease; filter:none; isolation:isolate;
+  pointer-events:none; user-select:none;
+}
+#q1-app .q1-sarah-pose.is-on { opacity:1; }
+#q1-app .q1-sarah-pose::before,
+#q1-app .q1-sarah-pose::after {
+  content:""; position:absolute; z-index:0; height:1.5%; border-radius:50%;
+  transform:translate(-50%,50%); pointer-events:none;
+  background:radial-gradient(ellipse,rgba(8,19,25,.7) 0%,rgba(8,19,25,.4) 35%,transparent 74%);
+}
+#q1-app .q1-sarah-pose::before { left:var(--shoe-left); bottom:0; width:var(--shoe-left-width); }
+#q1-app .q1-sarah-pose::after { left:var(--shoe-right); bottom:var(--shoe-rise); width:var(--shoe-right-width); }
+#q1-app .q1-sarah-cutout {
+  position:relative; z-index:1; display:block; width:100%; height:100%;
+  max-width:none; max-height:none; object-fit:contain; filter:none;
+  transform:none;
+}
+/* Pose changes provide gesture motion; keeping the full-body raster still
+   avoids moving either sole or bending the stance around a single pivot. */
+#q1-app.q1-speaking .q1-sarah-rig { animation:none; }
+@media(prefers-reduced-motion:reduce) {
+  #q1-app .q1-sarah-pose { transition:none !important; }
+}
+
+/* Original mission presenters also keep their feet planted while speaking. */
+.officer-standing-character {
+  transform-origin:50% 100%; filter:drop-shadow(0 1px 1px #10263130);
+}
+.officer-standing-character.officer-talking-bob,
+.officer-standing-character.officer-is-speaking {
+  animation:none !important; transform:none;
+  filter:drop-shadow(0 1px 1px #10263130) !important;
+}

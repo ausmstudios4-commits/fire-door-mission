@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fire Door Mission - Maritime Safety Training</title>
+  <meta name="description" content="Fire Doors on Ships: types, operation, performance and inspection. An interactive five-mission training game with Training Officer Sarah.">
+  <!-- Hide the page until the game has drawn its first screen. -->
+  <style id="lm-boot">
+    html:not(.lm-ready) body { background: #fff !important; }
+    html:not(.lm-ready) body > * { visibility: hidden !important; animation: lm-boot-reveal 0s 10s forwards !important; }
+    @keyframes lm-boot-reveal { to { visibility: visible; } }
+    html, body { margin: 0; min-height: 100%; }
+    body { background: #f5f6f3; font-family: Inter, 'Segoe UI', Arial, sans-serif; }
+  </style>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="question-one.css">
+  <link rel="stylesheet" href="deck-theme.css">
+  <link rel="stylesheet" href="module-theme.css">
+  <link rel="stylesheet" href="question-two.css">
+  <link rel="stylesheet" href="mission-five.css">
+  <link rel="stylesheet" href="claude-intro.css">
+  <link rel="stylesheet" href="claude-video-intro.css">
+  <link rel="stylesheet" href="mission-victory.css">
+  <link rel="stylesheet" href="claude-finale.css">
+  <link rel="stylesheet" href="claude-client-fixes.css">
+  <link rel="stylesheet" href="claude-inspection-popup.css">
+  <link rel="stylesheet" href="claude-flow.css">
+  <link rel="stylesheet" href="fire-missions.css">
+</head>
+<body>
+<script>
+/* Fire Door Mission — game state shared by the mission screens (score, current mission, voice switch).
+   The screens themselves are drawn by question-one.js (shell, Sarah, narrator) and fire-missions.js (the five missions). */
+(function () {
+  'use strict';
+  var game = {
+    score: 0, currentChallengeIndex: 0, currentScene: 'scene-title', hasSubmitted: false, selectedOption: null,
+    voiceManager: { enabled: true, stop: function () {}, speak: function () {} },
+    addScore: function (n) { this.score += n; this.updateScoreDisplay(); },
+    updateScoreDisplay: function () { try { document.dispatchEvent(new CustomEvent('fd-score', { detail: { score: this.score } })); } catch (e) {} },
+    updateStepper: function () {},
+    goToScene: function () { var q = window.questionOne; if (q) q.showIntro(); },
+    loadChallenge: function () {}
+  };
+  window.gameController = game;
+})();
+</script>
+<script src="assets/sarah-poses.js"></script>
+<script src="assets/sarah-bg.js"></script>
+<script src="assets/voice/sarah-voice.js"></script>
+<script src="claude-flow.js"></script>
+<script src="question-one.js"></script>
+<script src="question-two.js"></script>
+<script src="fire-missions.js"></script>
+<script src="claude-video-intro.js"></script>
+<script src="claude-intro.js"></script>
+<script src="mission-victory.js"></script>
+<script src="claude-finale.js"></script>
+<script src="claude-client-fixes.js"></script>
+<script src="fd-door3d.js"></script>
+<script src="claude-inspection-popup.js"></script>
+<script src="scorm-api.js"></script>
+</body>
+</html>

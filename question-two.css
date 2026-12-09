@@ -1,0 +1,53 @@
+/* Question 2 inherits Question 1's shell, answer colours, guide and buttons. */
+#q1-app.q2-active .q1-question-layout .q1-panel h2 { font-size:30px; line-height:1.25; }
+#q1-app.q2-active .q1-choice .q1-answer { font-size:15px; line-height:1.5; }
+#q1-app.q2-active .q1-options { margin:22px 0; gap:12px; }
+#q1-app.q2-active .q1-choice { padding:16px; min-height:70px; }
+#q1-app.q2-active .q1-voice-state-text { display:block; margin-top:12px; color:var(--muted); }
+#q1-app .q2-question-visual { margin-top:16px; text-align:center; }
+#q1-app .q2-question-visual .q2-diagram { max-width:470px; margin:0 auto 14px; }
+#q1-app .q2-diagram { display:block; width:100%; height:auto; }
+#q1-app .q2-learning-layout { grid-template-columns:minmax(260px,.75fr) minmax(0,2fr); gap:20px; }
+#q1-app.q2-active.q1-lesson-mode .q1-shell { max-width:1480px; }
+#q1-app .q2-learning-layout > .q1-panel { display:block; padding:24px; }
+#q1-app .q2-step-tabs { display:flex; flex-wrap:wrap; gap:7px; padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:22px; }
+#q1-app .q2-step-tabs button { padding:8px 10px; border-radius:7px; font-size:11px; line-height:1.35; }
+#q1-app.q1-button-theme .q2-step-tabs button[aria-current="step"] { background:var(--color-brand-orange); color:var(--color-brand-navy-deep); border-color:var(--color-brand-orange); }
+#q1-app .q2-lesson-body { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr); gap:24px; align-items:start; }
+#q1-app .q2-visual-panel { min-width:0; background:#edf7fd; border:1px solid #c8dfef; border-radius:14px; overflow:hidden; text-align:center; }
+#q1-app .q2-visual-panel > .q1-inspect { margin:12px auto; }
+#q1-app .q2-visual-caption { display:block; color:var(--muted); font-size:11px; padding:12px; }
+#q1-app .q2-lesson-body .q1-lesson-copy h2 { font-size:26px; margin:10px 0 14px; }
+#q1-app .q2-lesson-body .q1-lesson-copy p { font-size:14px; line-height:1.65; }
+#q1-app .q2-lesson-body .q1-lesson-copy .q2-metric { font-size:23px; line-height:1.35; font-weight:750; color:var(--color-brand-blue); margin:0 0 16px; }
+#q1-app .q2-lesson-body .q1-stat-note { margin-top:18px; font-size:13px; }
+#q1-app .q2-lesson-body .q2-reference { color:var(--muted); font-size:11px; margin:14px 0; }
+#q1-app .q2-lesson-navigation { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; border-top:1px solid var(--line); margin-top:24px; padding-top:18px; }
+#q1-app .q2-lesson-navigation .q1-pager { width:100%; margin:0; }
+#q1-app .q2-lesson-navigation .q1-lesson-controls { margin:0; padding:0; border:0; flex-wrap:wrap; }
+#q1-app .q2-lesson-navigation .q1-play { padding:10px 14px; border-radius:8px; }
+#q1-app .q2-height-control { padding:8px 20px; text-align:left; font-size:13px; }
+#q1-app .q2-height-control label { display:flex; justify-content:space-between; gap:12px; font-weight:650; }
+#q1-app .q2-height-control input { display:block; width:100%; margin:16px 0 4px; accent-color:var(--color-brand-blue); }
+#q1-app .q2-range-labels { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
+#q1-app .q2-height-control p { padding:10px 0 0; font-weight:650; }
+#q1-app .q2-recap { display:grid; gap:8px; padding:16px; text-align:left; }
+#q1-app.q1-button-theme button.q2-recap-item { display:block; width:100%; text-align:left; background:#fff; color:var(--ink); border:1px solid #c8dfef; border-radius:8px; padding:12px; }
+#q1-app .q2-recap-item span { display:block; font-size:11px; color:var(--muted); margin-bottom:4px; }
+#q1-app .q2-recap-item strong { font-size:14px; }
+#q1-app .q2-sources { font-size:11px; color:var(--muted); margin-top:20px; }
+#q1-app .q2-sources summary { cursor:pointer; padding:4px 0; }
+#q1-app .q2-sources a { display:block; margin-top:7px; color:var(--color-brand-blue); }
+@media(max-width:1150px) {
+  #q1-app .q2-lesson-body { grid-template-columns:minmax(0,1fr); gap:20px; }
+  #q1-app .q2-visual-panel .q2-diagram { max-width:540px; margin:auto; }
+}
+@media(max-width:680px) {
+  #q1-app .q2-learning-layout { display:flex; flex-direction:column; }
+  #q1-app .q2-learning-layout > .q1-panel { padding:20px; }
+  #q1-app.q2-active .q1-question-layout .q1-panel h2 { font-size:25px; }
+  #q1-app.q2-active .q1-choice .q1-answer { font-size:14px; }
+  #q1-app .q2-step-tabs button { flex:1 1 42%; }
+  #q1-app .q2-lesson-navigation .q1-lesson-controls { width:100%; gap:9px; }
+  #q1-app .q2-lesson-navigation .q1-primary { width:100%; margin:5px 0 0; }
+}
