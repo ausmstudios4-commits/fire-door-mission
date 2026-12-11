@@ -127,10 +127,10 @@
 /* --------------------------------------------------------------------------
    ANSWER OPTION CARDS
    -------------------------------------------------------------------------- */
-#q1-app .q1-choice[data-answer="A"] { --opt: var(--color-opt-a); --opt-tint: var(--color-opt-a-tint); --opt-badge: var(--color-opt-a-badge); --opt-on-badge: var(--color-opt-a-on-badge); }
-#q1-app .q1-choice[data-answer="B"] { --opt: var(--color-opt-b); --opt-tint: var(--color-opt-b-tint); --opt-badge: var(--color-opt-b-badge); --opt-on-badge: var(--color-opt-b-on-badge); }
-#q1-app .q1-choice[data-answer="C"] { --opt: var(--color-opt-c); --opt-tint: var(--color-opt-c-tint); --opt-badge: var(--color-opt-c-badge); --opt-on-badge: var(--color-opt-c-on-badge); }
-#q1-app .q1-choice[data-answer="D"] { --opt: var(--color-opt-d); --opt-tint: var(--color-opt-d-tint); --opt-badge: var(--color-opt-d-badge); --opt-on-badge: var(--color-opt-d-on-badge); }
+#q1-app .q1-choice[data-letter="A"] { --opt: var(--color-opt-a); --opt-tint: var(--color-opt-a-tint); --opt-badge: var(--color-opt-a-badge); --opt-on-badge: var(--color-opt-a-on-badge); }
+#q1-app .q1-choice[data-letter="B"] { --opt: var(--color-opt-b); --opt-tint: var(--color-opt-b-tint); --opt-badge: var(--color-opt-b-badge); --opt-on-badge: var(--color-opt-b-on-badge); }
+#q1-app .q1-choice[data-letter="C"] { --opt: var(--color-opt-c); --opt-tint: var(--color-opt-c-tint); --opt-badge: var(--color-opt-c-badge); --opt-on-badge: var(--color-opt-c-on-badge); }
+#q1-app .q1-choice[data-letter="D"] { --opt: var(--color-opt-d); --opt-tint: var(--color-opt-d-tint); --opt-badge: var(--color-opt-d-badge); --opt-on-badge: var(--color-opt-d-on-badge); }
 
 #q1-app.q1-button-theme button.q1-choice {
   position: relative;

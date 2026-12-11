@@ -1,6 +1,6 @@
 /* Fire Door Mission — SCORM 1.2 connector (AUSM Studios).
    Only talks to the LMS; the game itself is unchanged.
-   Reports: lesson_status (incomplete → passed), score (0–100), session time.
+   Reports: lesson_status (incomplete → passed/failed; a later pass upgrades failed to passed), best score (0–100), session time.
    If no LMS is found (e.g. opened directly in a browser) the game runs normally. */
 (function () {
   'use strict';
@@ -41,7 +41,11 @@
     score = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
     if (score > best) best = score;
     set('cmi.core.score.raw', best);
-    if (complete && !done) { done = true; set('cmi.core.lesson_status', best >= 80 ? 'passed' : 'failed'); }
+    // Status follows the best score: a failed attempt followed by a passing replay is recorded as passed.
+    if (complete) {
+      done = true;
+      if (get('cmi.core.lesson_status') !== 'passed') set('cmi.core.lesson_status', best >= 80 ? 'passed' : 'failed');
+    }
     commit();
   }
 

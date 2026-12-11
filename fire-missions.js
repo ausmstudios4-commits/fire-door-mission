@@ -7,9 +7,10 @@
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const IMG = n => `assets/img/${n}.webp`;
   const PASS = 80;
-  // Client: 100 points, pass mark 80%. Points count only when the first answer is correct;
-  // after a wrong answer the trainee reviews the section and must still answer correctly to continue.
-  const FIRST_TRY_ONLY = true;
+  // Client (review 11 Dec, option B): 100 points, pass mark 80%. A correct first answer earns full points;
+  // after a wrong answer the trainee reviews the section, and a correct second answer earns half points.
+  // Later attempts earn nothing but the trainee must still answer correctly to continue.
+  const pointsFor = (full, tries) => tries === 1 ? full : tries === 2 ? Math.round(full / 2) : 0;
 
   /* ---------- Inspection points (Challenge 4) ---------- */
   const CHECKS = [
@@ -57,15 +58,15 @@
       tip: 'Never wedge, disconnect or ignore a faulty holder.',
       steps: [
         { key: 'holder', label: 'The holder', title: 'Open in daily work. Closed in a fire.', metric: 'Electromagnetic door holder', text: 'Some fire doors are fitted with magnetic door holders. They allow doors to remain open during normal operations, making it easier to move crew and equipment.', note: 'They must automatically release the door when the fire detection or fire alarm system activates the designated release arrangement.' },
-        { key: 'sequence', label: 'How it works', title: 'Hold. Release. Close.', metric: '1 Held open · 2 Alarm · 3 Closed', text: 'Normally the electromagnet is energised and holds the door open. When the fire alarm activates, the release circuit interrupts the magnet. The door closer then brings the door shut and the latch engages.', note: 'Tap each step to see it up close.' },
+        { key: 'sequence', label: 'How it works', title: 'Hold. Release. Close.', metric: '1 Held open · 2 Alarm: released and closed', text: 'Normally the electromagnet is energised and holds the door open. When the fire alarm activates, the release circuit interrupts the magnet. The door closer then brings the door shut and the latch engages.', note: 'Tap each step to see it up close.' },
         { key: 'manual', label: 'Manual release', title: 'A manual release is required.', metric: 'DOOR RELEASE button', text: 'Depending on the approved system design, the release may be initiated by the fire detection or fire alarm system, and a manual release must also be provided.', note: 'Once released, the door should close automatically and securely.' },
         { key: 'c3-recap', label: 'Recap', title: 'If the door stays open…', metric: 'Report · close if safe · follow procedure', text: 'A holder that fails to release is a serious defect. Report it immediately, close the door manually if it is safe to do so, and follow the ship’s emergency procedures.', note: 'Practical tip: never wedge, disconnect or ignore a faulty holder.' }
       ] },
-    { number: 4, scene: ['q4-wedge', 96, 'Fire door held open by a wooden wedge'], name: 'Onboard Inspection', short: 'Inspection', points: 15, rule: 'Routine safety rounds', title: 'Identify the Defects.',
-      intro: 'During inspection, you find a fire door held open by a wooden wedge.',
+    { number: 4, scene: ['q4-wedge', 96, 'Fire door held open by a wooden wedge'], scene2: ['q4-hook', 62, 'Fire door held open by a hold-back hook', 'Hold-back hook', 'Wooden wedge'], name: 'Onboard Inspection', short: 'Inspection', points: 15, rule: 'Routine safety rounds', title: 'Identify the Defects.',
+      intro: 'During inspection, you find a fire door held open by a wooden wedge or a hold-back hook.',
       question: 'What is the correct action?',
-      options: ['Remove the wedge, check the door’s operation and report the unsafe condition.', 'Leave it open because it improves ventilation.', 'Replace the wooden wedge with a metal wedge.', 'Close the door only during port inspections.'],
-      feedback: 'Correct! Remove the wedge, check that the door closes properly, and report it.',
+      options: ['Remove the wedge and/or the hold-back hook, check the door’s operation and report the unsafe condition.', 'Leave it open because it improves ventilation.', 'Replace the wooden wedge with a metal wedge.', 'Close the door only during port inspections.'],
+      feedback: 'Correct! Remove the wedge or hook, check that the door closes properly, and report it.',
       tip: 'Only approved holders that release on alarm are allowed.',
       steps: [
         { key: 'insp-body', label: 'Body & seals', title: 'Start with the door and its seals.', metric: 'Checks 01–02', text: 'Regular onboard inspection keeps fire doors effective. During safety rounds and planned maintenance, begin with the door body, the frame and the fire-resistant seals.', note: 'Open each point in order, look at the guide, then mark it as checked.', checks: [0, 1] },
@@ -142,8 +143,7 @@
     holder: { noun: 'Holder', single: true, items: [{ img: 'm3-holder', t: 'Magnetic door holder', d: 'An electromagnet on the bulkhead holds the fire door open during normal work.', see: 'The steel plate on the door sticks to the magnet while power flows. Below it is the release unit with its red button.' }] },
     sequence: { noun: 'Step', head: 'Tap each step to see it up close', items: [
       { img: 'm3-step1', t: 'Held open', d: 'Normally the electromagnet is energised and holds the door open.', see: 'The green light shows the holder is powered. The door stays open so crew and equipment can pass.' },
-      { img: 'm3-step2', t: 'Alarm: magnet released', d: 'When the fire alarm activates, the release circuit cuts the power to the magnet.', see: 'The red beacon flashes and the door is free to swing away from the holder.' },
-      { img: 'm3-step3', t: 'Door closed', d: 'The door closer brings the door shut and the latch engages.', see: 'The fire boundary is restored while the alarm is still sounding.' }] },
+      { img: 'm3-alarm-close', video: 'assets/video/m3-release-close.mp4', t: 'Alarm: released and closed', d: 'When the fire alarm activates, the release circuit cuts the power to the magnet. The door closer then brings the door shut and the latch engages.', see: 'Listen for the alarm: the beacon flashes, the door swings free of the holder and closes completely. The fire boundary is restored.' }] },
     manual: { noun: 'Manual release', single: true, items: [{ img: 'm3-release', t: 'Manual release button', d: 'A manual release must also be provided.', see: 'Pressing the red button cuts the power to the magnet, so the door is released and closes on its own.' }] },
     'c3-recap': { noun: 'Recap', single: true, items: [{ img: 'm3-manual-close', t: 'When the holder fails', d: 'A holder that does not release on the alarm is a serious defect.', see: 'Close the door by hand if it is safe, report the defect at once and follow the ship’s emergency procedures.' }] },
     'f-insulation': { noun: 'Door 1', single: true, items: [{ img: 'f1-insulation', t: 'Damaged insulation', d: 'The facing of this B-15 door is torn and the insulation is exposed.', see: 'The door still closes, but it can no longer give its certified fire resistance. Report it and arrange an approved repair.' }] },
@@ -163,29 +163,41 @@
       const p = set.items[0];
       return `<button type="button" class="fd-zoomfig" data-explore="${key}" data-i="0" aria-label="${esc(p.t)}. Open picture"><img src="${IMG(p.img)}" alt="${esc(p.see)}" loading="lazy"/><span class="fd-zoomfig-tag">⤢ Tap to explore</span>${seen.has(0) ? '<i class="fd-ptile-ok" aria-hidden="true">✓</i>' : ''}</button>`;
     }
-    return `<div class="fd-ptiles"><p class="fd-ptiles-head"><span>${set.head}</span><b>${seen.size} / ${n} explored</b></p><div class="fd-ptiles-grid n${n}">${set.items.map((p, k) => `<button type="button" class="fd-ptile${seen.has(k) ? ' seen' : ''}" data-explore="${key}" data-i="${k}" aria-label="${esc(set.noun)} ${k + 1}: ${esc(p.t)}. Open picture"><span class="fd-ptile-img"><img src="${IMG(p.img)}" alt="" loading="lazy"/><b class="fd-ptile-num">${k + 1}</b>${seen.has(k) ? '<i class="fd-ptile-ok" aria-hidden="true">✓</i>' : ''}<em class="fd-ptile-zoom" aria-hidden="true">⤢</em></span><strong>${esc(p.t)}</strong></button>`).join('')}</div></div>`;
+    return `<div class="fd-ptiles"><p class="fd-ptiles-head"><span>${set.head}</span><b>${seen.size} / ${n} explored</b></p><div class="fd-ptiles-grid n${n}">${set.items.map((p, k) => `<button type="button" class="fd-ptile${seen.has(k) ? ' seen' : ''}" data-explore="${key}" data-i="${k}" aria-label="${esc(set.noun)} ${k + 1}: ${esc(p.t)}. Open ${p.video ? 'video' : 'picture'}"><span class="fd-ptile-img"><img src="${IMG(p.img)}" alt="" loading="lazy"/><b class="fd-ptile-num">${k + 1}</b>${p.video ? '<em class="fd-ptile-play" aria-hidden="true">▶</em>' : ''}${seen.has(k) ? '<i class="fd-ptile-ok" aria-hidden="true">✓</i>' : ''}<em class="fd-ptile-zoom" aria-hidden="true">⤢</em></span><strong>${esc(p.t)}</strong></button>`).join('')}</div></div>`;
   }
   function exploreDialog(key, k, seen, onChange, speak, stop) {
     const set = EXPLORE[key], items = set.items, n = items.length;
     let dlg = document.getElementById('fd-pdlg');
     if (!dlg) {
       dlg = document.createElement('dialog'); dlg.id = 'fd-pdlg'; dlg.className = 'fd-pdlg'; dlg.setAttribute('aria-labelledby', 'fd-pdlg-title');
-      dlg.innerHTML = `<div class="fd-pdlg-card"><button type="button" class="fd-pdlg-x" aria-label="Close">×</button><figure class="fd-pdlg-fig"><img alt=""/></figure><div class="fd-pdlg-copy"><p class="fd-pdlg-eye"></p><h3 id="fd-pdlg-title"></h3><p class="fd-pdlg-d"></p><div class="fd-pdlg-see"><b>In the picture</b><span></span></div><dl class="fd-pdlg-rows"></dl><button type="button" class="fd-pdlg-hear">▶ Hear Sarah</button><div class="fd-pdlg-dots" aria-hidden="true"></div><div class="fd-pdlg-nav"><button type="button" class="fd-pdlg-prev">← Previous</button><button type="button" class="fd-pdlg-next">Next →</button></div></div></div>`;
+      dlg.innerHTML = `<div class="fd-pdlg-card"><button type="button" class="fd-pdlg-x" aria-label="Close">×</button><figure class="fd-pdlg-fig"><img alt=""/><video playsinline controls preload="auto" hidden></video></figure><div class="fd-pdlg-copy"><p class="fd-pdlg-eye"></p><h3 id="fd-pdlg-title"></h3><p class="fd-pdlg-d"></p><div class="fd-pdlg-see"><b>In the picture</b><span></span></div><dl class="fd-pdlg-rows"></dl><button type="button" class="fd-pdlg-hear">▶ Hear Sarah</button><div class="fd-pdlg-dots" aria-hidden="true"></div><div class="fd-pdlg-nav"><button type="button" class="fd-pdlg-prev">← Previous</button><button type="button" class="fd-pdlg-next">Next →</button></div></div></div>`;
       document.body.appendChild(dlg);
       dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-      dlg.addEventListener('close', () => { if (dlg._stop) dlg._stop(); });
+      dlg.addEventListener('close', () => { const v = dlg.querySelector('.fd-pdlg-fig video'); v.pause(); if (dlg._stop) dlg._stop(); });
       dlg.querySelector('.fd-pdlg-x').onclick = () => dlg.close();
     }
     dlg._stop = stop;
     const say = i => { const p = items[i]; speak(`${p.t}. ${p.d} ${p.see}`); };
     const show = i => {
-      const p = items[i]; seen.add(i); onChange(); say(i);
-      dlg.querySelector('.fd-pdlg-hear').onclick = () => say(i);
-      const img = dlg.querySelector('.fd-pdlg-fig img'); img.src = IMG(p.img); img.alt = `${p.t}: ${p.see}`;
+      const p = items[i]; seen.add(i); onChange();
+      const img = dlg.querySelector('.fd-pdlg-fig img'), vid = dlg.querySelector('.fd-pdlg-fig video');
+      vid.pause(); vid.onended = null;
+      if (p.video) {
+        // Video steps: the clip's own sound (fire alarm) plays first, then Sarah explains.
+        if (stop) stop();
+        img.hidden = true; vid.hidden = false; vid.poster = IMG(p.img); vid.setAttribute('aria-label', `${p.t}: ${p.see}`);
+        if (vid.getAttribute('src') !== p.video) vid.src = p.video; else vid.currentTime = 0;
+        vid.onended = () => { if (dlg.open) say(i); };
+        const pr = vid.play(); if (pr && pr.catch) pr.catch(() => say(i));
+      } else {
+        vid.hidden = true; vid.removeAttribute('src'); vid.load(); img.hidden = false; say(i);
+      }
+      dlg.querySelector('.fd-pdlg-hear').onclick = () => { vid.pause(); say(i); };
+      if (!p.video) { img.src = IMG(p.img); img.alt = `${p.t}: ${p.see}`; }
       dlg.querySelector('.fd-pdlg-eye').textContent = set.single ? set.noun : `${set.noun} ${i + 1} of ${n}`;
       dlg.querySelector('#fd-pdlg-title').textContent = p.t;
       dlg.querySelector('.fd-pdlg-d').textContent = p.d;
-      dlg.querySelector('.fd-pdlg-see span').textContent = p.see;
+      dlg.querySelector('.fd-pdlg-see span').textContent = p.see; dlg.querySelector('.fd-pdlg-see b').textContent = p.video ? 'In the video' : 'In the picture';
       const rows = dlg.querySelector('.fd-pdlg-rows'); rows.hidden = !p.rows; rows.innerHTML = p.rows ? p.rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('') : '';
       const dots = dlg.querySelector('.fd-pdlg-dots'); dots.hidden = n < 2; dots.innerHTML = items.map((_, j) => `<i class="${j === i ? 'on' : seen.has(j) ? 'seen' : ''}"></i>`).join('');
       const prev = dlg.querySelector('.fd-pdlg-prev'), next = dlg.querySelector('.fd-pdlg-next');
@@ -278,7 +290,7 @@
       this.$('q1-title').textContent = mode === 'mission-question' ? m.title : m.name;
       this.$('q1-subtitle').textContent = mode === 'mission-question' ? (this.isFinal ? `${MODULES[4].final[this.fq].door} of 4 · 10 points each` : `${m.points} points · Choose carefully.`) : 'Explore each topic with Training Officer Sarah.';
       this.$('q1-rule-tag').textContent = m.rule; this.$('q1-lesson-tabs').hidden = true;
-      this.$('q1-footer-back').textContent = mode === 'mission-lesson' ? `← Back to Question` : '← Mission Overview';
+      this.$('q1-footer-back').textContent = '← Mission Overview'; this.$('q1-footer-back').hidden = mode === 'mission-lesson'; // lessons already have “← Question” in their own controls
       this.$('q1-footer-note').textContent = `${this.score()} / 100 mission points`;
     }
     questionData() { const m = this.module; return this.isFinal ? m.final[this.fq] : m; }
@@ -298,7 +310,7 @@
       if (!preserve || !s.order) s.order = window.LMFlow ? window.LMFlow.order(keys, s.order) : keys;
       this.enter('mission-question');
       const finalBar = this.isFinal ? `<div class="fd-final-doors" aria-label="Final mission progress">${m.final.map((f, i) => `<span class="${this.finalStates[i].awarded ? 'done' : ''}${i === this.fq ? ' cur' : ''}">🚪 ${f.door}${this.finalStates[i].awarded ? ' ✓' : ''}</span>`).join('')}</div>` : '';
-      this.$('q1-content').innerHTML = `<div class="q1-layout q1-learning-layout q1-question-layout"><section class="q1-panel"><div class="q1-eyebrow">Mission 0${m.number} · ${esc(m.name)}${this.isFinal ? ` · ${d.door}` : ''} · ${this.isFinal ? 10 : m.points} points</div>${finalBar}${d.scene ? `<figure class="fd-scene"><img src="${IMG(d.scene[0])}" alt="${esc(d.scene[2])}" style="object-position:50% ${d.scene[1]}%"/></figure>` : ''}<p class="fd-situation">${esc(this.isFinal ? (this.fq === 0 ? m.intro : 'Next door. Identify the correct action.') : d.intro)}</p><h2>${esc(d.question)}</h2><div class="q1-options" role="radiogroup" aria-label="${esc(m.name)} answer">${s.order.map((key, i) => `<button type="button" class="q1-choice" role="radio" aria-checked="false" data-answer="${key}" data-letter="${'ABCD'[i]}"><span class="q1-letter">${'ABCD'[i]}</span><span class="q1-answer">${esc(d.options['ABCD'.indexOf(key)])}</span></button>`).join('')}</div><div id="mission-feedback" role="status" aria-live="polite" hidden></div><button id="mission-submit" class="q1-primary" disabled>Check Answer →</button><button class="q1-play" id="mission-review" hidden>Review →</button><div class="q1-narrator"><span></span>Select one answer, then check your response.</div></section>${this.q2.guide(s.submitted && s.correct ? 'thumbsup' : 'thinking', s.submitted ? this.speech() : (this.isFinal && this.fq === 0 ? `${m.intro} ${d.question}` : d.question))}</div>`;
+      this.$('q1-content').innerHTML = `<div class="q1-layout q1-learning-layout q1-question-layout"><section class="q1-panel"><div class="q1-eyebrow">Mission 0${m.number} · ${esc(m.name)}${this.isFinal ? ` · ${d.door}` : ''} · ${this.isFinal ? 10 : m.points} points</div>${finalBar}${d.scene2 ? `<div class="fd-scene fd-scene-pair"><figure><img src="${IMG(d.scene[0])}" alt="${esc(d.scene[2])}" style="object-position:50% ${d.scene[1]}%"/><figcaption>${esc(d.scene2[4])}</figcaption></figure><figure><img src="${IMG(d.scene2[0])}" alt="${esc(d.scene2[2])}" style="object-position:50% ${d.scene2[1]}%"/><figcaption>${esc(d.scene2[3])}</figcaption></figure></div>` : d.scene ? `<figure class="fd-scene"><img src="${IMG(d.scene[0])}" alt="${esc(d.scene[2])}" style="object-position:50% ${d.scene[1]}%"/></figure>` : ''}<p class="fd-situation">${esc(this.isFinal ? (this.fq === 0 ? m.intro : 'Next door. Identify the correct action.') : d.intro)}</p><h2>${esc(d.question)}</h2><div class="q1-options" role="radiogroup" aria-label="${esc(m.name)} answer">${s.order.map((key, i) => `<button type="button" class="q1-choice" role="radio" aria-checked="false" data-answer="${key}" data-letter="${'ABCD'[i]}"><span class="q1-letter">${'ABCD'[i]}</span><span class="q1-answer">${esc(d.options['ABCD'.indexOf(key)])}</span></button>`).join('')}</div><div id="mission-feedback" role="status" aria-live="polite" hidden></div><button id="mission-submit" class="q1-primary" disabled>Check Answer →</button><button class="q1-play" id="mission-review" hidden>Review →</button><div class="q1-narrator"><span></span>Select one answer, then check your response.</div></section>${this.q2.guide(s.submitted && s.correct ? 'thumbsup' : 'thinking', s.submitted ? this.speech() : (this.isFinal && this.fq === 0 ? `${m.intro} ${d.question}` : d.question))}</div>`;
       this.root.querySelectorAll('[data-answer]').forEach(b => b.onclick = () => this.select(b.dataset.answer));
       this.$('mission-submit').onclick = () => this.submit(); this.bindListen();
       if (s.selected) this.select(s.selected, true); if (s.submitted) this.feedback();
@@ -312,12 +324,12 @@
       const s = this.state, m = this.module, d = this.questionData();
       if (s.submitted) { this.afterAnswer(); return; }
       if (!s.selected) return; s.submitted = true; s.correct = s.selected === 'A'; s.reviewing = !s.correct; s.tries++;
-      if (s.correct && !s.awarded) { s.awarded = true; s.points = (!FIRST_TRY_ONLY || s.tries === 1) ? (this.isFinal ? 10 : m.points) : 0; if (s.points) this.game.addScore(s.points); }
+      if (s.correct && !s.awarded) { s.awarded = true; s.points = pointsFor(this.isFinal ? 10 : m.points, s.tries); if (s.points) this.game.addScore(s.points); }
       this.game.hasSubmitted = true; this.game.selectedOption = s.selected; this.feedback(); this.q.speak(this.speech());
       const go = () => this.afterAnswer();
       const lastFinal = this.isFinal && this.fq === 3;
       if (window.LMFlow) setTimeout(() => window.LMFlow.feedback(s.correct
-        ? { correct: true, title: 'Correct!', text: `${d.feedback.replace(/^Correct! /, '')} Tip: ${d.tip}${s.points ? '' : ' (Points are earned on the first attempt only.)'}`, action: this.isFinal ? (lastFinal ? 'Finish the mission' : `Next: ${m.final[this.fq + 1].door}`) : 'Explore the explanation', onAction: go }
+        ? { correct: true, title: 'Correct!', text: `${d.feedback.replace(/^Correct! /, '')} Tip: ${d.tip}${s.tries === 1 ? '' : s.points ? ` (Second attempt: ${s.points} of ${this.isFinal ? 10 : m.points} points.)` : ' (No points: full points on the first attempt, half on the second.)'}`, action: this.isFinal ? (lastFinal ? 'Finish the mission' : `Next: ${m.final[this.fq + 1].door}`) : 'Explore the explanation', onAction: go }
         : { correct: false, title: 'Let’s review before you answer again.', text: this.isFinal ? `Review the ${d.door} explanation, then answer this question again.` : `Go through the Mission ${m.number} explanation step by step, then answer Question ${m.number} again.`, action: 'Review the explanation', onAction: go }), 450);
     }
     afterAnswer() {
@@ -432,7 +444,7 @@
       this.enter('mission-menu'); this.index = 0;
       this.$('q1-title').textContent = 'Your Fire Door Mission'; this.$('q1-eyebrow').textContent = 'IMPORTANCE · TYPES · HOLDERS · INSPECTION · FINAL'; this.$('q1-subtitle').textContent = 'Five missions. One goal: keep every fire door ready.'; this.$('q1-rule-tag').textContent = `${this.score()} / 100 POINTS`; this.$('q1-progress-text').textContent = `${this.completed().filter(Boolean).length} / 5 completed`; this.$('q1-footer-back').textContent = '← Mission Intro';
       const done = this.completed(); this.$('q1-progress-bar').querySelectorAll('span').forEach((el, i) => el.classList.toggle('active', done[i]));
-      this.$('q1-content').innerHTML = `<div class="q1-layout q1-learning-layout"><section class="q1-panel"><div class="q1-eyebrow">Mission Overview</div><h2>Choose a mission.</h2><p>Missions 1–4 earn 15 points each; the Final Mission earns 40 (4 doors × 10). You need ${PASS} points to pass.</p><div class="mission-menu-grid">${TITLES.map((name, i) => `<button class="mission-menu-card" data-question="${i + 1}"><span class="mission-menu-number">0${i + 1}</span><span><strong>${name}</strong><span>${done[i] ? `Completed · ${i < 4 ? this.states[i].points : this.finalStates.reduce((a, s) => a + s.points, 0)} / ${MODULES[i].points} points` : `${MODULES[i].points} points · ready to start`}</span></span><span aria-hidden="true">${done[i] ? '✓' : '→'}</span></button>`).join('')}</div><div class="mission-menu-actions"><button id="mission-continue" class="q1-primary">${done.every(Boolean) ? 'Review Mission Summary' : 'Continue Mission →'}</button><button id="mission-intro" class="q1-quiet">Mission Intro</button></div></section>${this.q2.guide('greeting', 'Choose your next mission, or revisit one you have completed.')}</div>`;
+      this.$('q1-content').innerHTML = `<div class="q1-layout q1-learning-layout"><section class="q1-panel"><div class="q1-eyebrow">Mission Overview</div><h2>Choose a mission.</h2><p>Missions 1–4 earn 15 points each; the Final Mission earns 40 (4 doors × 10). A correct first answer earns full points, a correct second answer earns half. You need ${PASS} points to pass.</p><div class="mission-menu-grid">${TITLES.map((name, i) => `<button class="mission-menu-card" data-question="${i + 1}"><span class="mission-menu-number">0${i + 1}</span><span><strong>${name}</strong><span>${done[i] ? `Completed · ${i < 4 ? this.states[i].points : this.finalStates.reduce((a, s) => a + s.points, 0)} / ${MODULES[i].points} points` : `${MODULES[i].points} points · ready to start`}</span></span><span aria-hidden="true">${done[i] ? '✓' : '→'}</span></button>`).join('')}</div><div class="mission-menu-actions"><button id="mission-continue" class="q1-primary">${done.every(Boolean) ? 'Review Mission Summary' : 'Continue Mission →'}</button><button id="mission-intro" class="q1-quiet">Mission Intro</button></div></section>${this.q2.guide('greeting', 'Choose your next mission, or revisit one you have completed.')}</div>`;
       this.root.querySelectorAll('[data-question]').forEach(b => b.onclick = () => this.open(Number(b.dataset.question)));
       this.$('mission-continue').onclick = () => { const n = done.indexOf(false); if (n >= 0) this.open(n + 1); else this.showCompletion(); };
       this.$('mission-intro').onclick = () => this.q.showIntro(); this.bindListen(); this.$('q1-title').focus({ preventScroll: true });

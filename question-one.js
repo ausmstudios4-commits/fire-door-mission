@@ -647,7 +647,7 @@
       this.$('q1-subtitle').textContent = 'Fire Doors on Ships · Types, Operation, Performance & Inspection';
       this.$('q1-rule-tag').textContent = 'SOLAS II-2 · Fire divisions';
       this.$('q1-lesson-tabs').hidden = true;
-      this.$('q1-footer-back').textContent = 'Start Mission 1 →';
+      this.$('q1-footer-back').textContent = 'Start Mission 1 →'; this.$('q1-footer-back').hidden = false;
       this.$('q1-footer-note').textContent = 'Your briefing with Training Officer Sarah';
 
       this.$('q1-content').innerHTML = `
@@ -753,7 +753,7 @@
       this.$('q1-title').textContent = 'Ready Before It’s Needed.';
       this.$('q1-subtitle').textContent = 'Your first task: confirm the required number of lifebuoys on board.';
       this.$('q1-lesson-tabs').hidden = true;
-      this.$('q1-footer-back').textContent = '← Mission Intro';
+      this.$('q1-footer-back').textContent = '← Mission Intro'; this.$('q1-footer-back').hidden = false;
       this.$('q1-footer-note').textContent = 'SOLAS Ch. III Reg. 7 & 32 · 250m Tanker Specification';
 
       const currentPose = this.submitted ? (this.correct ? 'thumbsup' : 'concerned') : 'pointing';
@@ -960,7 +960,7 @@
       this.$('q1-subtitle').textContent = 'Follow the requirements, one step at a time.';
       this.$('q1-lesson-tabs').hidden = false;
       this.$('q1-lesson-tabs').querySelectorAll('span').forEach((s, i) => s.classList.toggle('active', i === (this.beat < 4 ? 0 : this.beat < 8 ? 1 : 2)));
-      this.$('q1-footer-back').textContent = '← Back to Question';
+      this.$('q1-footer-back').textContent = '← Back to Question'; this.$('q1-footer-back').hidden = false;
       this.$('q1-footer-note').textContent = 'Illustrative arrangement · Follow the vessel’s approved LSA plan';
 
       let panel = '';
