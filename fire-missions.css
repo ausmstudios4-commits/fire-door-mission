@@ -67,7 +67,7 @@
 #q1-app .fd-purpose-img { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; display: block; }
 #q1-app .fd-purpose-num { width: 26px; height: 26px; }
 /* 3D fire door in the inspection popup */
-.fd3d { position: relative; width: 100%; aspect-ratio: 3 / 2; max-height: calc(100dvh - 330px); border-radius: 14px; background: radial-gradient(120% 90% at 50% 30%, #f7f8f9, #cfd5da); overflow: hidden; }
+.fd3d { position: relative; width: 100%; aspect-ratio: 3 / 2; max-height: max(240px, calc(100dvh - 330px)); border-radius: 14px; background: radial-gradient(120% 90% at 50% 30%, #f7f8f9, #cfd5da); overflow: hidden; }
 .fd3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .fd3d-status { position: absolute; inset: 0; display: grid; place-items: center; color: #4f6a7c; font-size: 13px; text-align: center; padding: 20px; }
 .fd3d-help { position: absolute; left: 12px; bottom: 8px; margin: 0; font-size: 11.5px; color: #4f6a7c; pointer-events: none; }

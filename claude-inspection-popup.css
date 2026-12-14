@@ -30,13 +30,13 @@
 .cl-ip-dialog .cl-ip-modes button[aria-pressed="true"] { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; }
 .cl-ip-stage { position: relative; }
 .cl-ip-dialog .cl-ip-photo { position: relative; display: block; width: 100%; padding: 0 !important; border: 0 !important; background: #eef5f9 !important; border-radius: 14px !important; overflow: hidden; cursor: zoom-in; }
-.cl-ip-photo img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 330px); object-fit: contain; }
+.cl-ip-photo img { display: block; width: 100%; height: auto; max-height: max(200px, calc(100dvh - 330px)); object-fit: contain; }
 .cl-ip-zoom { position: absolute; right: 10px; bottom: 10px; padding: 6px 10px; border-radius: 999px; background: rgba(11, 42, 64, .82); color: #fff; font-size: 11.5px; font-weight: 700; }
 .cl-ip-thumbs { display: flex; gap: 8px; margin-top: 8px; }
 .cl-ip-dialog .cl-ip-thumbs button { width: 92px; padding: 0 !important; border-radius: 10px !important; overflow: hidden; border: 2px solid transparent !important; background: #eef5f9 !important; opacity: .7; }
 .cl-ip-dialog .cl-ip-thumbs button[aria-pressed="true"] { border-color: var(--or) !important; opacity: 1; }
 .cl-ip-thumbs img { display: block; width: 100%; height: auto; }
-.cl-ip-3d { position: relative; width: 100%; aspect-ratio: 3 / 2; max-height: calc(100dvh - 330px); border-radius: 14px; background: radial-gradient(circle at 50% 42%, #fff, #e3eff7 70%); overflow: hidden; }
+.cl-ip-3d { position: relative; width: 100%; aspect-ratio: 3 / 2; max-height: max(240px, calc(100dvh - 330px)); border-radius: 14px; background: radial-gradient(circle at 50% 42%, #fff, #e3eff7 70%); overflow: hidden; }
 .cl-ip-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .cl-ip-3d-status { position: absolute; inset: 0; display: grid; place-items: center; color: #4f6a7c; font-size: 13px; text-align: center; padding: 20px; }
 .cl-ip-3d-status[hidden] { display: none; }

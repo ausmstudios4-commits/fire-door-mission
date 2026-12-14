@@ -62,7 +62,7 @@
         { key: 'manual', label: 'Manual release', title: 'A manual release is required.', metric: 'DOOR RELEASE button', text: 'Depending on the approved system design, the release may be initiated by the fire detection or fire alarm system, and a manual release must also be provided.', note: 'Once released, the door should close automatically and securely.' },
         { key: 'c3-recap', label: 'Recap', title: 'If the door stays open…', metric: 'Report · close if safe · follow procedure', text: 'A holder that fails to release is a serious defect. Report it immediately, close the door manually if it is safe to do so, and follow the ship’s emergency procedures.', note: 'Practical tip: never wedge, disconnect or ignore a faulty holder.' }
       ] },
-    { number: 4, scene: ['q4-wedge', 96, 'Fire door held open by a wooden wedge'], scene2: ['q4-hook', 72, 'Fire door held open by a hold-back hook', 'Hold-back hook', 'Wooden wedge'], name: 'Onboard Inspection', short: 'Inspection', points: 15, rule: 'Routine safety rounds', title: 'Identify the Defects.',
+    { number: 4, scene: ['q4-wedge', 96, 'Fire door held open by a wooden wedge'], scene2: ['q4-hook', 56, 'Fire door held open by a hold-back hook', 'Hold-back hook', 'Wooden wedge'], name: 'Onboard Inspection', short: 'Inspection', points: 15, rule: 'Routine safety rounds', title: 'Identify the Defects.',
       intro: 'During inspection, you find a fire door held open by a wooden wedge or a hold-back hook.',
       question: 'What is the correct action?',
       options: ['Remove the wedge and/or the hold-back hook, check the door’s operation and report the unsafe condition.', 'Leave it open because it improves ventilation.', 'Replace the wooden wedge with a metal wedge.', 'Close the door only during port inspections.'],
@@ -173,7 +173,7 @@
       dlg.innerHTML = `<div class="fd-pdlg-card"><button type="button" class="fd-pdlg-x" aria-label="Close">×</button><figure class="fd-pdlg-fig"><img alt=""/><video playsinline controls preload="auto" hidden></video></figure><div class="fd-pdlg-copy"><p class="fd-pdlg-eye"></p><h3 id="fd-pdlg-title"></h3><p class="fd-pdlg-d"></p><div class="fd-pdlg-see"><b>In the picture</b><span></span></div><dl class="fd-pdlg-rows"></dl><button type="button" class="fd-pdlg-hear">▶ Hear Sarah</button><div class="fd-pdlg-dots" aria-hidden="true"></div><div class="fd-pdlg-nav"><button type="button" class="fd-pdlg-prev">← Previous</button><button type="button" class="fd-pdlg-next">Next →</button></div></div></div>`;
       document.body.appendChild(dlg);
       dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-      dlg.addEventListener('close', () => { const v = dlg.querySelector('.fd-pdlg-fig video'); v.pause(); if (dlg._stop) dlg._stop(); });
+      dlg.addEventListener('close', () => { if (dlg.open) return; const v = dlg.querySelector('.fd-pdlg-fig video'); v.pause(); if (dlg._stop) dlg._stop(); });
       dlg.querySelector('.fd-pdlg-x').onclick = () => dlg.close();
     }
     dlg._stop = stop;
